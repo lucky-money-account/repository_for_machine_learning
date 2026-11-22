@@ -11,6 +11,7 @@
 - `Classifier-free Guidance explanation.ipynb` —— CFG 采样与逐行讲解（`p_mean_variance` / `forward`）。
 - `codeblock_explanation.ipynb` —— 基础 DDPM 代码逐块解释（约 1 MB，含图）。
 - `diffusion.md` —— 学习笔记：前向 / 反向过程、U-Net 拆解、CFG、工程技巧（Cosine / EMA / 方差选择）、走向 DiT。
+- `DiT-学习笔记.md` —— DiT 图文笔记：patchify、adaLN-Zero、条件注入、CFG，以及视频 DiT 的时空 token 与 factorized attention；配图在 `assets/dit/`。
 - `SampledImgs/` —— 生成的 32×32 与 128×128（SR）效果样例。
 - `Mini_SD_Output/` —— 迷你 SD 的文生图输出样例（cat / truck）。
 
