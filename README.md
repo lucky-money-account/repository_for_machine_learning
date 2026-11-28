@@ -7,7 +7,7 @@
 | 入口 | 地址 | 说明 |
 | :--- | :--- | :--- |
 | 个人主页 | <https://lucky-money-account.github.io/> | 项目与学习记录的总入口 |
-| 生成式 AI 旅程树 | <https://lucky-money-account.github.io/journey.html> | 交互式动画树，点亮的果实可跳到对应分支 |
+| 生成式 AI 旅程树 | <https://lucky-money-account.github.io/journey.html> | 真实树交互页，点亮的果实可跳到对应分支 |
 | 博客 | <https://lucky-money-account.github.io/blog/> | 长文笔记与阶段性总结 |
 | 分支索引 | 见下方[分支地图](#分支地图) | 9 个分支 + `main` 上的 Journey 模块 |
 

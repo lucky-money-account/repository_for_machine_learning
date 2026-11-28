@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>生成式 AI 之旅 · 旅程树 | MoneyForever</title>
-    <meta name="description" content="从 D2L 基础、GAN、VAE、Diffusion 到 DiT：把一路学过的生成式深度学习模型串成一棵可点击的旅程树，并标记尚未点亮的枝头。">
+    <meta name="description" content="从 D2L 基础、GAN、VAE、Diffusion 到 DiT：把一路学过的生成式深度学习模型种成一棵可点击的真实树，并标记尚未点亮的枝头。">
     <link rel="canonical" href="https://lucky-money-account.github.io/journey.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -314,6 +314,138 @@
             .branch { stroke-dashoffset: 0; }
             .ghost { opacity: 0.6; }
         }
+
+        /* ===== REAL TREE EDITION ===== */
+        .tree-shell {
+            background:
+                radial-gradient(760px 440px at 50% 36%, rgba(251, 191, 36, 0.07), transparent 60%),
+                radial-gradient(700px 500px at 50% 100%, rgba(52, 211, 153, 0.06), transparent 65%),
+                rgba(6, 10, 16, 0.72);
+        }
+        .tree-shell::before { display: none; }
+
+        .tree-stage {
+            aspect-ratio: 1 / 1;
+            min-height: 520px;
+            overflow: hidden;
+            background: #0a1018;
+        }
+        .tree-stage svg { display: none; }
+
+        .tree-photo {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 44%;
+            filter: brightness(0.70) contrast(1.08) saturate(0.76) sepia(0.08);
+            transform: scale(1.035);
+            animation: treeDrift 26s ease-in-out infinite alternate;
+        }
+        .tree-vignette {
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(5, 9, 20, 0.84) 0%, rgba(5, 9, 20, 0.2) 28%, rgba(5, 9, 20, 0.22) 62%, rgba(5, 9, 20, 0.92) 100%),
+                radial-gradient(circle at 50% 42%, transparent 36%, rgba(5, 9, 20, 0.58) 100%);
+        }
+        .tree-glow {
+            position: absolute; left: 50%; top: 43%;
+            width: 64%; height: 64%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.11), transparent 66%);
+            mix-blend-mode: screen;
+        }
+        @keyframes treeDrift {
+            from { transform: scale(1.035) translate3d(0, 0, 0); }
+            to { transform: scale(1.075) translate3d(-1.2%, -1.4%, 0); }
+        }
+
+        .limb-label.foundation { color: #f0cf9a; }
+        .limb-label.gan { color: #e8b3a8; }
+        .limb-label.gen { color: #b7d2a5; }
+        .limb-label { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 26px rgba(0, 0, 0, 0.6); }
+        .limb-label small { color: rgba(238, 226, 205, 0.58); }
+        .root-label { color: rgba(238, 226, 205, 0.7); }
+        .root-label strong { color: #f1e3c9; }
+
+        .fruit {
+            background: rgba(8, 12, 18, 0.86);
+            border-color: rgba(235, 214, 180, 0.22);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+        }
+        .fruit:hover, .fruit:focus-visible {
+            border-color: var(--c, #f0cf9a);
+            box-shadow: 0 0 0 3px rgba(240, 207, 154, 0.08), 0 16px 34px rgba(0, 0, 0, 0.46);
+        }
+        .fruit .txt strong { color: #f1e8d7; }
+        .fruit .txt small { color: rgba(232, 218, 196, 0.55); }
+        .fruit .go { color: var(--c, #f0cf9a); }
+        .fruit .dot::after { opacity: 0.65; }
+        .fruit.future { border-color: rgba(235, 214, 180, 0.2); background: rgba(8, 12, 18, 0.52); }
+        .fruit.future .dot { border-color: rgba(235, 214, 180, 0.45); }
+        .fruit.future .txt strong { color: rgba(238, 226, 205, 0.66); }
+
+        .ghost {
+            border-color: rgba(240, 207, 154, 0.38);
+            background: rgba(240, 207, 154, 0.06);
+            box-shadow: 0 0 12px rgba(240, 207, 154, 0.07);
+        }
+        .leaf { background: rgba(214, 196, 148, 0.5); }
+
+        .tree-caption { color: rgba(238, 226, 205, 0.62); border-top-color: rgba(235, 214, 180, 0.13); }
+        .tree-caption strong { color: #f1e8d7; }
+        .tree-caption .state { color: #f0cf9a; }
+        .tree-caption .state.off { color: rgba(238, 226, 205, 0.52); }
+        .tree-credit {
+            padding: 0 22px 14px;
+            font-family: var(--font-mono); font-size: 0.62rem;
+            color: rgba(238, 226, 205, 0.35);
+            letter-spacing: 0.04em;
+        }
+        .tree-credit a { color: rgba(240, 207, 154, 0.7); }
+        .tree-credit a:hover { color: #f0cf9a; }
+
+        .tree-mobile-photo {
+            display: none;
+            position: relative; height: 300px; overflow: hidden;
+            border-bottom: 1px solid rgba(235, 214, 180, 0.12);
+        }
+        .tree-mobile-photo img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center 44%;
+            filter: brightness(0.62) contrast(1.06) saturate(0.7) sepia(0.06);
+        }
+        .tree-mobile-photo span {
+            position: absolute; left: 14px; bottom: 12px;
+            font-family: var(--font-mono); font-size: 0.6rem; color: rgba(238, 226, 205, 0.55);
+            letter-spacing: 0.06em;
+        }
+
+        @media (max-width: 900px) {
+            .tree-mobile-photo { display: block; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tree-photo { animation: none; transform: none; }
+        }
+
+
+        .limb-label {
+            padding: 5px 11px;
+            border: 1px solid rgba(235, 214, 180, 0.13);
+            border-radius: 9px;
+            background: rgba(6, 10, 16, 0.58);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .limb-label.foundation { color: #f5d6a1; }
+        .limb-label.gan { color: #efb7ac; }
+        .limb-label.gen { color: #bfdcab; }
+        .ghost {
+            width: 13px; height: 13px;
+            border-color: rgba(240, 207, 154, 0.55);
+            background: rgba(240, 207, 154, 0.09);
+            box-shadow: 0 0 14px rgba(240, 207, 154, 0.10);
+        }
+
     </style>
 </head>
 <body>
@@ -333,9 +465,9 @@
 
     <main>
         <section class="hero container">
-            <p class="eyebrow">MILESTONE · GENERATIVE DEEP LEARNING · 2025 → 2026</p>
+            <p class="eyebrow">MILESTONE · REAL TREE · GENERATIVE DEEP LEARNING</p>
             <h1>生成式深度学习<br><span>旅程树</span></h1>
-            <p class="lede">从《动手学深度学习》的基础，到 GAN、VAE、Diffusion，再到 DiT，这一路学过的模型不是一条直线，而是一棵不断分叉、结果、又冒出新芽的树。点亮的部分可以直接跳进仓库，未点亮的枝头留给下一程。</p>
+            <p class="lede">从《动手学深度学习》的基础，到 GAN、VAE、Diffusion，再到 DiT，这一路学过的模型不是一条直线。这次干脆把它种成一棵真实的树：枝头点亮的部分可以直接跳进仓库，还没长出的枝头留给下一程。</p>
             <div class="legend">
                 <span><i class="on"></i>已点亮 · 可点击跳转</span>
                 <span><i class="off"></i>未点亮 · 未来方向</span>
@@ -345,37 +477,28 @@
 
         <section class="container tree-shell" aria-label="生成式深度学习模型树">
             <div class="tree-stage" id="treeStage">
-                <svg viewBox="0 0 1200 820" role="presentation" aria-hidden="true">
-                    <!-- 土壤 / 根 -->
-                    <path class="branch trunk" pathLength="1" d="M600,790 L600,690 C600,660 600,640 600,615" />
-                    <path class="twig" d="M600,790 C560,810 520,812 480,818" />
-                    <path class="twig" d="M600,790 C640,810 680,812 720,818" />
-                    <!-- 三条主枝 -->
-                    <path class="branch main foundation" pathLength="1" d="M600,615 C540,600 400,585 300,570 C250,562 215,540 215,505 L215,320" />
-                    <path class="branch main gan" pathLength="1" d="M600,615 L600,320" />
-                    <path class="branch main gen" pathLength="1" d="M600,615 C660,600 800,585 900,570 C950,562 985,540 985,505 L985,320" />
-                    <!-- 未来冠层（虚线） -->
-                    <path class="branch future" pathLength="1" d="M215,320 C300,210 430,150 600,150 C770,150 900,210 985,320" />
-                    <path class="branch future" pathLength="1" d="M300,230 C360,180 450,140 600,125 C750,140 840,180 900,230" />
-                    <!-- 小枝 -->
-                    <path class="twig" d="M215,560 C240,548 270,542 300,540" />
-                    <path class="twig" d="M985,560 C960,548 930,542 900,540" />
-                    <path class="twig" d="M600,520 C625,510 645,505 665,500" />
-                    <path class="twig" d="M600,400 C575,390 555,385 535,380" />
-                </svg>
+                <img class="tree-photo" src="assets/tree.jpg" alt="一棵真实的树，枝头挂着生成式深度学习的旅程果实">
+                <div class="tree-vignette"></div>
+                <div class="tree-glow"></div>
 
-                <div class="limb-label foundation" style="left:17.9%;top:34.5%;">基础<small>D2L · Neural Network</small></div>
-                <div class="limb-label gan" style="left:50%;top:34.5%;">GAN 研究<small>DCGAN · CycleGAN</small></div>
-                <div class="limb-label gen" style="left:82.1%;top:34.5%;">生成式 AI<small>VAE → Diffusion → DiT</small></div>
-                <div class="root-label" style="top:96.2%;"><strong>生成式深度学习</strong><br>2025 → 2026 · 一路走来的模型</div>
+                <div class="limb-label foundation" style="left:22%;top:27%;">基础<small>D2L · Neural Network</small></div>
+                <div class="limb-label gan" style="left:50%;top:27%;">GAN 研究<small>DCGAN · CycleGAN</small></div>
+                <div class="limb-label gen" style="left:78%;top:27%;">生成式 AI<small>VAE → Diffusion → DiT</small></div>
+                <div class="root-label" style="top:94%;"><strong>生成式深度学习</strong><br>2025 → 2026 · 一路走来的模型</div>
 
                 <div id="treeFruits"></div>
                 <div id="ghostBuds"></div>
             </div>
 
+            <div class="tree-mobile-photo">
+                <img src="assets/tree.jpg" alt="一棵真实的树">
+                <span>REAL TREE · PEXELS</span>
+            </div>
             <div class="tree-caption" id="treeCaption" aria-live="polite">
                 <span>把鼠标移到果实上，或直接点击跳转仓库；虚线和空心芽是还没点亮的树。</span>
             </div>
+
+            <div class="tree-credit">真实树照片素材 · <a href="https://www.pexels.com/photo/36620792/" target="_blank" rel="noopener">Pexels</a>（免费使用） · 点击果实跳转仓库</div>
 
             <div class="tree-mobile" id="treeMobile"></div>
         </section>
@@ -442,86 +565,86 @@
 
         var FRUITS = [
             {
-                branch: 'foundation', color: '#38bdf8',
+                branch: 'foundation', color: '#f0cf9a',
                 name: 'D2L 基础', sub: 'ch02–ch06',
-                x: 17.9, y: 69.5,
+                x: 23, y: 66,
                 href: REPO + '/tree/main/notes',
                 desc: '《动手学深度学习》：张量、线性网络、MLP、卷积与训练循环，整棵树的土壤。'
             },
             {
-                branch: 'foundation', color: '#38bdf8',
+                branch: 'foundation', color: '#f0cf9a',
                 name: 'CNN / LeNet', sub: 'ch06 实践',
-                x: 17.9, y: 59.8,
+                x: 20, y: 55,
                 href: REPO + '/blob/main/practice/ch06-卷积神经网络/综合题-LeNet全流程.ipynb',
                 desc: '卷积、池化与 LeNet 全流程：第一次把 CNN 从公式跑成可训练代码。'
             },
             {
-                branch: 'foundation', color: '#38bdf8',
+                branch: 'foundation', color: '#f0cf9a',
                 name: '神经骨架', sub: 'Neural-Network',
-                x: 17.9, y: 50.0,
+                x: 25, y: 44,
                 href: REPO + '/tree/Neural-Network',
                 desc: '激活函数、优化器、损失、正则与评价指标——把散落的概念串成一套骨架。'
             },
             {
-                branch: 'gan', color: '#f472b6',
+                branch: 'gan', color: '#e8b3a8',
                 name: 'DCGAN 动漫', sub: '63,565 张人脸',
-                x: 50, y: 69.5,
+                x: 47, y: 66,
                 href: REPO + '/tree/GAN-research',
                 desc: '从 100 维噪声生成 64×64 动漫头像，GAN 研究专栏的起点。'
             },
             {
-                branch: 'gan', color: '#f472b6',
+                branch: 'gan', color: '#e8b3a8',
                 name: 'DCGAN 狗图 + FID', sub: 'FID 433 → 91.2',
-                x: 50, y: 59.8,
+                x: 53, y: 55,
                 href: REPO + '/tree/GAN-dog-fid',
                 desc: '自建 FID / MiFID / KID / IS / Precision-Recall 评估，把生成质量第一次量化。'
             },
             {
-                branch: 'gan', color: '#f472b6',
-                name: 'CycleGAN', sub: '黑发 ⇄ 金发',
-                x: 50, y: 50.0,
+                branch: 'gan', color: '#e8b3a8',
+                name: 'CycleGAN', sub: '黑发 ⇄ 金发 · 调参中',
+                x: 49, y: 44,
                 href: REPO + '/tree/GAN-CycleGAN',
-                desc: '非配对图像翻译：CelebA 按发色拆域，用循环一致约束学习双向映射。'
+                desc: '非配对图像翻译：CelebA 按发色拆域，用循环一致约束学习双向映射；模型与数据流水线已跑通，仍在训练调参。'
             },
             {
-                branch: 'gen', color: '#34d399',
+                branch: 'gen', color: '#b7d2a5',
                 name: 'AE / VAE', sub: 'ELBO · 潜空间',
-                x: 82.1, y: 69.5,
+                x: 72, y: 66,
                 href: REPO + '/tree/VAE',
                 desc: '自编码器到变分自编码器：重参数化、KL 闭式解，以及潜空间属性编辑。'
             },
             {
-                branch: 'gen', color: '#34d399',
+                branch: 'gen', color: '#b7d2a5',
                 name: '分层 VAE', sub: 'HVAE · 扩散桥',
-                x: 82.1, y: 59.8,
+                x: 77, y: 55,
                 href: REPO + '/blob/VAE/VAE/分层VAE.md',
                 desc: '把 ELBO 推广到多层潜变量：扩散模型就是“编码器固定”的分层 VAE；笔记已入库 VAE 分支。'
             },
             {
-                branch: 'gen', color: '#34d399',
+                branch: 'gen', color: '#b7d2a5',
                 name: 'Diffusion', sub: 'DDPM → CFG → Latent',
-                x: 82.1, y: 50.0,
+                x: 78, y: 44,
                 href: REPO + '/tree/Diffusion/Diffusion',
                 desc: '无条件 DDPM、类别条件 + CFG、SRNet 4× 上采样与迷你 Latent Diffusion。'
             },
             {
-                branch: 'gen', color: '#fbbf24',
+                branch: 'gen', color: '#f6c95b',
                 name: 'DiT', sub: 'Diffusion Transformer',
-                x: 82.1, y: 40.2,
+                x: 81, y: 33,
                 href: REPO + '/blob/Diffusion/Diffusion/DiT-学习笔记.md',
                 desc: 'U-Net 换成 Transformer：patchify、adaLN-Zero、CFG，以及视频时空 token。'
             }
         ];
 
         var FUTURE = [
-            { name: 'VQ-VAE / VQ-GAN', x: 24, y: 24, desc: '离散码本与直通估计：VAE 与 Transformer 之间的桥，未来想从这里开始。' },
-            { name: 'Transformer / 自回归', x: 38, y: 17, desc: '从零手写自注意力；VAR / MaskGIT 把图像 token 当语言生成。' },
-            { name: 'DDIM / Flow Matching', x: 50, y: 14, desc: '确定性采样与速度场训练：从多步随机走向少步、可控。' },
-            { name: 'Consistency / LCM', x: 62, y: 17, desc: '蒸馏与一致性模型：把上千步压到 1–4 步，打开实时生成。' },
-            { name: 'Video DiT / 世界模型', x: 76, y: 24, desc: '时空 token、时间一致性与长视频；Sora / Open-Sora 的主战场。' },
-            { name: '多模态条件', x: 92, y: 30, desc: 'MMDiT、CLIP、ControlNet：让模型听懂文字、参考图和更多模态。' },
-            { name: '3D / Diffusion Policy', x: 8, y: 30, desc: '3D 生成、Gaussian Splatting 与 Diffusion Policy：生成模型走向行动。' },
-            { name: '评估与 Scaling', x: 50, y: 8, desc: 'FID / FVD、人类偏好与 compute-optimal 训练：判断下一步该投什么。' }
+            { name: 'VQ-VAE / VQ-GAN', x: 12, y: 20, desc: '离散码本与直通估计：VAE 与 Transformer 之间的桥，未来想从这里开始。' },
+            { name: 'Transformer / 自回归', x: 24, y: 12, desc: '从零手写自注意力；VAR / MaskGIT 把图像 token 当语言生成。' },
+            { name: 'DDIM / Flow Matching', x: 37, y: 7, desc: '确定性采样与速度场训练：从多步随机走向少步、可控。' },
+            { name: 'Consistency / LCM', x: 50, y: 5, desc: '蒸馏与一致性模型：把上千步压到 1–4 步，打开实时生成。' },
+            { name: 'Video DiT / 世界模型', x: 63, y: 7, desc: '时空 token、时间一致性与长视频；Sora / Open-Sora 的主战场。' },
+            { name: '多模态条件', x: 76, y: 12, desc: 'MMDiT、CLIP、ControlNet：让模型听懂文字、参考图和更多模态。' },
+            { name: '3D / Diffusion Policy', x: 88, y: 20, desc: '3D 生成、Gaussian Splatting 与 Diffusion Policy：生成模型走向行动。' },
+            { name: '评估与 Scaling', x: 50, y: 17, desc: 'FID / FVD、人类偏好与 compute-optimal 训练：判断下一步该投什么。' }
         ];
 
         var caption = document.getElementById('treeCaption');

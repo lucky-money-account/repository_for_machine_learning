@@ -6,8 +6,9 @@ Journey 是仓库里的**里程碑模块**：把一路学过的模型串成一�
 
 ## 在线体验
 
-- 动画树：<https://lucky-money-account.github.io/journey.html> —— 果实可点击，直接跳到对应分支
+- 真实树交互页：<https://lucky-money-account.github.io/journey.html> —— 果实可点击，直接跳到对应分支
 - 交互树源码：[`journey/index.html`](./index.html)
+- 真实树照片素材：[`journey/assets/tree.jpg`](./assets/tree.jpg)，来自 Pexels photo 36620792（Pexels License，免费使用）
 - 模块说明：本文件 `journey/README.md`（与树上的点亮状态同步）
 
 ## 已点亮的三条主线
