@@ -1,6 +1,6 @@
 # 动手学深度学习（PyTorch）· 学习仓库
 
-以《动手学深度学习》（Dive into Deep Learning，PyTorch 版）为主线，记录从 kNN 到扩散模型的学习路径。仓库用**分支**组织不同方向：`main` 是 D2L 的笔记、练习与工具函数，其余分支各自承载一个专题；此外还有一个把已学模型串起来的 **Journey 里程碑模块**。
+以《动手学深度学习》（Dive into Deep Learning，PyTorch 版）为主线，记录从 kNN、GAN、生成式模型到强化学习的学习路径。仓库用**分支**组织不同方向：`main` 是 D2L 的笔记、练习与工具函数，其余分支各自承载一个专题；此外还有一个把已学模型串起来的 **Journey 里程碑模块**。
 
 ## 快速入口
 
@@ -9,7 +9,8 @@
 | 个人主页 | <https://lucky-money-account.github.io/> | 项目与学习记录的总入口 |
 | 生成式 AI 旅程树 | <https://lucky-money-account.github.io/journey.html> | 真实树交互页，点亮的果实可跳到对应分支 |
 | 博客 | <https://lucky-money-account.github.io/blog/> | 长文笔记与阶段性总结 |
-| 分支索引 | 见下方[分支地图](#分支地图) | 9 个分支 + `main` 上的 Journey 模块 |
+| 强化学习笔记 | <https://lucky-money-account.github.io/blog/post.html?p=rl-bellman> | 贝尔曼方程及其变种（`Reinforcement-Learning` 分支） |
+| 分支索引 | 见下方[分支地图](#分支地图) | 10 个分支 + `main` 上的 Journey 模块 |
 
 ## 分支地图
 
@@ -25,6 +26,7 @@
 | [`GAN-CycleGAN`](https://github.com/lucky-money-account/repository_for_machine_learning/tree/GAN-CycleGAN) | 非配对图像翻译 | CycleGAN 黑发 ⇄ 金发（CelebA，256×256），模型与数据流水线已跑通，正在调参 | 进行中 |
 | [`VAE`](https://github.com/lucky-money-account/repository_for_machine_learning/tree/VAE) | 生成模型 | 卷积 VAE（眼镜人脸）与 AE 对照、ELBO / 重参数化推导、潜空间属性编辑、分层 VAE（HVAE）笔记 | 已完成 |
 | [`Diffusion`](https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion) | 扩散模型 | DDPM → 类别条件 + CFG → SRNet 4× 上采样 → mini Latent Diffusion；另含 DiT 图文笔记 | 已完成 |
+| [`Reinforcement-Learning`](https://github.com/lucky-money-account/repository_for_machine_learning/tree/Reinforcement-Learning) | 强化学习 | 贝尔曼方程笔记；动态规划、蒙特卡洛、TD、SARSA / Q-learning 与 DQN 的后续实验 | 进行中 |
 
 > `journey/` 是 `main` 上的模块而非独立分支；表中其余每行对应 GitHub 上的一个实际分支。分支链接均指向各分支根目录。
 
